@@ -1,0 +1,1239 @@
+basePath: /v1
+definitions:
+  apperror.AppError:
+    properties:
+      message:
+        type: string
+    type: object
+  cart.AddToCartRequest:
+    properties:
+      product_variant_id:
+        type: integer
+      quantity:
+        type: integer
+    required:
+    - product_variant_id
+    - quantity
+    type: object
+  cart.CartItemView:
+    properties:
+      id:
+        type: integer
+      image_url:
+        type: string
+      is_flash_sale:
+        type: boolean
+      price:
+        description: Giá của một sản phẩm (đã tính sale nếu có)
+        type: number
+      product_name:
+        type: string
+      quantity:
+        type: integer
+      sku:
+        type: string
+      subtotal:
+        description: Thành tiền (Price * Quantity)
+        type: number
+      variant_id:
+        type: integer
+    type: object
+  cart.CartView:
+    properties:
+      id:
+        type: integer
+      items:
+        items:
+          $ref: '#/definitions/cart.CartItemView'
+        type: array
+      total_amount:
+        description: Tổng giá trị giỏ hàng
+        type: number
+      user_id:
+        type: integer
+    type: object
+  category.CategoryResponse:
+    properties:
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  category.CreateCategoryRequest:
+    properties:
+      description:
+        type: string
+      name:
+        maxLength: 255
+        type: string
+    required:
+    - name
+    type: object
+  category.UpdateCategoryRequest:
+    properties:
+      description:
+        type: string
+      name:
+        type: string
+    type: object
+  flashsale.AddProductRequest:
+    properties:
+      product_variant_id:
+        type: integer
+      quantity:
+        type: integer
+      sale_price:
+        type: number
+    required:
+    - product_variant_id
+    - quantity
+    - sale_price
+    type: object
+  flashsale.CreateFlashSaleRequest:
+    properties:
+      end_time:
+        type: string
+      name:
+        type: string
+      start_time:
+        type: string
+    required:
+    - end_time
+    - name
+    - start_time
+    type: object
+  flashsale.FlashSale:
+    properties:
+      createdAt:
+        type: string
+      endTime:
+        type: string
+      id:
+        format: int64
+        type: integer
+      name:
+        type: string
+      startTime:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  flashsale.FlashSaleProduct:
+    properties:
+      flashSaleID:
+        format: int64
+        type: integer
+      id:
+        format: int64
+        type: integer
+      productVariantID:
+        format: int64
+        type: integer
+      quantity:
+        type: integer
+      salePrice:
+        format: float64
+        type: number
+      soldQuantity:
+        type: integer
+    type: object
+  flashsale.FlashSaleProductView:
+    properties:
+      id:
+        type: integer
+      image_url:
+        type: string
+      original_price:
+        type: number
+      product_name:
+        type: string
+      quantity:
+        type: integer
+      sale_price:
+        type: number
+      sku:
+        type: string
+      sold_quantity:
+        type: integer
+      variant_id:
+        type: integer
+    type: object
+  flashsale.FlashSaleView:
+    properties:
+      end_time:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      products:
+        items:
+          $ref: '#/definitions/flashsale.FlashSaleProductView'
+        type: array
+      start_time:
+        type: string
+    type: object
+  order.CreateOrderRequest:
+    properties:
+      shipping_address:
+        type: string
+    required:
+    - shipping_address
+    type: object
+  order.Order:
+    properties:
+      createdAt:
+        type: string
+      id:
+        format: int64
+        type: integer
+      items:
+        items:
+          $ref: '#/definitions/order.OrderItem'
+        type: array
+      shippingAddress:
+        type: string
+      status:
+        type: string
+      totalAmount:
+        format: float64
+        type: number
+      updatedAt:
+        type: string
+      userID:
+        format: int64
+        type: integer
+    type: object
+  order.OrderItem:
+    properties:
+      flashSaleProductID:
+        format: int64
+        type: integer
+      id:
+        format: int64
+        type: integer
+      orderID:
+        format: int64
+        type: integer
+      price:
+        description: Giá tại thời điểm mua
+        format: float64
+        type: number
+      productVariantID:
+        format: int64
+        type: integer
+      quantity:
+        type: integer
+    type: object
+  order.OrderItemResponse:
+    properties:
+      price:
+        type: number
+      product_id:
+        type: integer
+      product_name:
+        description: Sẽ lấy từ join
+        type: string
+      quantity:
+        type: integer
+    type: object
+  order.OrderResponse:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: integer
+      items:
+        items:
+          $ref: '#/definitions/order.OrderItemResponse'
+        type: array
+      shipping_address:
+        type: string
+      status:
+        type: string
+      total_amount:
+        type: number
+      user_id:
+        type: integer
+    type: object
+  product.CreateProductRequest:
+    properties:
+      description:
+        type: string
+      images:
+        items:
+          $ref: '#/definitions/product.ImageRequest'
+        minItems: 1
+        type: array
+      material:
+        type: string
+      name:
+        type: string
+      usage_instructions:
+        type: string
+      variants:
+        items:
+          $ref: '#/definitions/product.VariantRequest'
+        minItems: 1
+        type: array
+    required:
+    - images
+    - name
+    - variants
+    type: object
+  product.ImageRequest:
+    properties:
+      image_url:
+        type: string
+      is_primary:
+        type: boolean
+    required:
+    - image_url
+    type: object
+  product.ImageResponse:
+    properties:
+      image_url:
+        type: string
+      is_primary:
+        type: boolean
+    type: object
+  product.ProductResponse:
+    properties:
+      description:
+        type: string
+      id:
+        type: integer
+      images:
+        items:
+          $ref: '#/definitions/product.ImageResponse'
+        type: array
+      material:
+        type: string
+      name:
+        type: string
+      usage_instructions:
+        type: string
+      variants:
+        items:
+          $ref: '#/definitions/product.VariantResponse'
+        type: array
+    type: object
+  product.VariantRequest:
+    properties:
+      color:
+        type: string
+      original_price:
+        type: number
+      sale_price:
+        minimum: 0
+        type: number
+      size:
+        type: string
+      sku:
+        type: string
+    required:
+    - original_price
+    - sale_price
+    - sku
+    type: object
+  product.VariantResponse:
+    properties:
+      color:
+        type: string
+      discount_percentage:
+        type: integer
+      id:
+        type: integer
+      original_price:
+        type: number
+      sale_price:
+        type: number
+      size:
+        type: string
+      sku:
+        type: string
+    type: object
+  user.CreateUserRequest:
+    properties:
+      email:
+        description: Giới hạn 255 ký tự
+        maxLength: 255
+        type: string
+      full_name:
+        description: Giới hạn 100 ký tự
+        maxLength: 100
+        type: string
+      password:
+        description: Bcrypt chỉ hỗ trợ tối đa 72 ký tự
+        maxLength: 72
+        minLength: 8
+        type: string
+    required:
+    - email
+    - full_name
+    - password
+    type: object
+  user.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  user.LoginResponse:
+    properties:
+      access_token:
+        type: string
+      refresh_token:
+        type: string
+    type: object
+  user.RefreshTokenRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  user.RefreshTokenResponse:
+    properties:
+      access_token:
+        type: string
+    type: object
+  user.UserResponse:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      full_name:
+        type: string
+      id:
+        type: integer
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+  description: Đây là tài liệu API cho dự án E-commerce.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  title: API E-commerce Bán Hàng
+  version: "1.0"
+paths:
+  /cart:
+    get:
+      description: Lấy thông tin chi tiết giỏ hàng hiện tại của người dùng, giá sản
+        phẩm sẽ được tính toán động.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Giỏ hàng chi tiết
+          schema:
+            $ref: '#/definitions/cart.CartView'
+        "401":
+          description: Chưa xác thực
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "404":
+          description: Không tìm thấy giỏ hàng
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Xem giỏ hàng
+      tags:
+      - Cart
+  /cart/items:
+    post:
+      consumes:
+      - application/json
+      description: Thêm một sản phẩm (hoặc cập nhật số lượng) vào giỏ hàng của người
+        dùng.
+      parameters:
+      - description: Thông tin sản phẩm cần thêm
+        in: body
+        name: item
+        required: true
+        schema:
+          $ref: '#/definitions/cart.AddToCartRequest'
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Dữ liệu không hợp lệ hoặc hết hàng
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "401":
+          description: Chưa xác thực
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "404":
+          description: Sản phẩm không tồn tại
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Thêm sản phẩm vào giỏ hàng
+      tags:
+      - Cart
+  /categories:
+    get:
+      description: Lấy tất cả các danh mục sản phẩm.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/category.CategoryResponse'
+            type: array
+        "500":
+          description: Lỗi máy chủ
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Lấy danh sách danh mục
+      tags:
+      - Categories
+    post:
+      consumes:
+      - application/json
+      description: Tạo một danh mục sản phẩm mới (Yêu cầu quyền Admin).
+      parameters:
+      - description: Thông tin danh mục
+        in: body
+        name: category
+        required: true
+        schema:
+          $ref: '#/definitions/category.CreateCategoryRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/category.CategoryResponse'
+        "400":
+          description: Dữ liệu không hợp lệ
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "401":
+          description: Chưa xác thực
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "403":
+          description: Không có quyền Admin
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "409":
+          description: Danh mục đã tồn tại
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Tạo danh mục mới
+      tags:
+      - Categories
+  /categories/{id}:
+    delete:
+      description: Xóa một danh mục (Yêu cầu quyền Admin).
+      parameters:
+      - description: Category ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "401":
+          description: Chưa xác thực
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "403":
+          description: Không có quyền Admin
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "404":
+          description: Không tìm thấy danh mục
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Xóa danh mục
+      tags:
+      - Categories
+    get:
+      description: Lấy thông tin chi tiết của một danh mục bằng ID.
+      parameters:
+      - description: Category ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/category.CategoryResponse'
+        "404":
+          description: Không tìm thấy danh mục
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Lấy chi tiết danh mục
+      tags:
+      - Categories
+    put:
+      consumes:
+      - application/json
+      description: Cập nhật thông tin một danh mục (Yêu cầu quyền Admin).
+      parameters:
+      - description: Category ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Thông tin cập nhật
+        in: body
+        name: category
+        required: true
+        schema:
+          $ref: '#/definitions/category.UpdateCategoryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/category.CategoryResponse'
+        "400":
+          description: Dữ liệu không hợp lệ
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "401":
+          description: Chưa xác thực
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "403":
+          description: Không có quyền Admin
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "404":
+          description: Không tìm thấy danh mục
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Cập nhật danh mục
+      tags:
+      - Categories
+  /flash-sales:
+    get:
+      description: Lấy danh sách chi tiết các chương trình Flash Sale đang trong thời
+        gian hoạt động, bao gồm cả các sản phẩm được giảm giá.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Danh sách các chương trình flash sale đang hoạt động
+          schema:
+            items:
+              $ref: '#/definitions/flashsale.FlashSaleView'
+            type: array
+        "500":
+          description: Lỗi hệ thống
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: (Client) Lấy các chương trình Flash Sale đang diễn ra
+      tags:
+      - Flash Sales (Client)
+    post:
+      consumes:
+      - application/json
+      description: Tạo một chương trình Flash Sale mới với tên và thời gian bắt đầu/kết
+        thúc.
+      parameters:
+      - description: Thông tin chi tiết của chương trình Flash Sale
+        in: body
+        name: flash_sale
+        required: true
+        schema:
+          $ref: '#/definitions/flashsale.CreateFlashSaleRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Chương trình Flash Sale vừa được tạo
+          schema:
+            $ref: '#/definitions/flashsale.FlashSale'
+        "400":
+          description: Dữ liệu không hợp lệ
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "401":
+          description: Chưa xác thực
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "403":
+          description: Không có quyền Admin
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: (Admin) Tạo chương trình Flash Sale
+      tags:
+      - Flash Sales (Admin)
+  /flash-sales/{id}/products:
+    post:
+      consumes:
+      - application/json
+      description: Thêm một biến thể sản phẩm (variant) vào một chương trình Flash
+        Sale đã có với giá và số lượng ưu đãi.
+      parameters:
+      - description: ID của chương trình Flash Sale
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Thông tin sản phẩm được thêm vào
+        in: body
+        name: product
+        required: true
+        schema:
+          $ref: '#/definitions/flashsale.AddProductRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Sản phẩm vừa được thêm vào chương trình
+          schema:
+            $ref: '#/definitions/flashsale.FlashSaleProduct'
+        "400":
+          description: Dữ liệu không hợp lệ
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "404":
+          description: Không tìm thấy chương trình Flash Sale hoặc biến thể sản phẩm
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "409":
+          description: Sản phẩm này đã có trong chương trình
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: (Admin) Thêm sản phẩm vào chương trình Flash Sale
+      tags:
+      - Flash Sales (Admin)
+  /orders:
+    get:
+      description: Lấy danh sách tất cả các đơn hàng đã đặt của người dùng.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/order.OrderResponse'
+            type: array
+        "401":
+          description: Chưa xác thực
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      security:
+      - BearerAuth: []
+      summary: Xem lịch sử đơn hàng
+      tags:
+      - Orders
+    post:
+      consumes:
+      - application/json
+      description: Xử lý checkout, tạo đơn hàng từ các sản phẩm trong giỏ hàng của
+        người dùng. Thao tác này sẽ xóa giỏ hàng hiện tại.
+      parameters:
+      - description: Thông tin địa chỉ giao hàng
+        in: body
+        name: order
+        required: true
+        schema:
+          $ref: '#/definitions/order.CreateOrderRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/order.Order'
+        "400":
+          description: Dữ liệu không hợp lệ hoặc giỏ hàng trống
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "401":
+          description: Chưa xác thực
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      security:
+      - BearerAuth: []
+      summary: Tạo đơn hàng mới từ giỏ hàng
+      tags:
+      - Orders
+  /products:
+    get:
+      description: Lấy danh sách sản phẩm với phân trang.
+      parameters:
+      - default: 10
+        description: Số lượng sản phẩm mỗi trang
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: Vị trí bắt đầu lấy sản phẩm
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/product.ProductResponse'
+            type: array
+      summary: Lấy danh sách sản phẩm
+      tags:
+      - Products
+    post:
+      consumes:
+      - application/json
+      description: Tạo một sản phẩm mới với các biến thể và hình ảnh chi tiết.
+      parameters:
+      - description: Thông tin sản phẩm, biến thể và hình ảnh
+        in: body
+        name: product
+        required: true
+        schema:
+          $ref: '#/definitions/product.CreateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/product.ProductResponse'
+        "400":
+          description: Dữ liệu không hợp lệ
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "401":
+          description: Chưa xác thực hoặc không có quyền
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      security:
+      - BearerAuth: []
+      summary: Tạo sản phẩm mới (yêu cầu quyền Admin)
+      tags:
+      - Products
+  /products/{id}:
+    delete:
+      description: Xóa một sản phẩm khỏi hệ thống.
+      parameters:
+      - description: ID Sản phẩm
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Chưa xác thực hoặc không có quyền
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "404":
+          description: Không tìm thấy sản phẩm
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      security:
+      - BearerAuth: []
+      summary: Xóa sản phẩm (yêu cầu quyền Admin)
+      tags:
+      - Products
+    get:
+      description: Lấy thông tin chi tiết của một sản phẩm bằng ID, bao gồm tất cả
+        biến thể và hình ảnh.
+      parameters:
+      - description: ID Sản phẩm
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/product.ProductResponse'
+        "404":
+          description: Không tìm thấy sản phẩm
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Lấy chi tiết sản phẩm
+      tags:
+      - Products
+    put:
+      consumes:
+      - application/json
+      description: Cập nhật thông tin của một sản phẩm.
+      parameters:
+      - description: ID Sản phẩm
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Thông tin cập nhật
+        in: body
+        name: product
+        required: true
+        schema:
+          $ref: '#/definitions/product.CreateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/product.ProductResponse'
+        "400":
+          description: Dữ liệu không hợp lệ
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "401":
+          description: Chưa xác thực hoặc không có quyền
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "404":
+          description: Không tìm thấy sản phẩm
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      security:
+      - BearerAuth: []
+      summary: Cập nhật sản phẩm (yêu cầu quyền Admin)
+      tags:
+      - Products
+  /products/{id}/suggestions:
+    get:
+      description: Lấy các sản phẩm liên quan (cùng danh mục) với sản phẩm hiện tại.
+      parameters:
+      - description: ID Sản phẩm đang xem
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/product.ProductResponse'
+            type: array
+      summary: Lấy danh sách sản phẩm gợi ý
+      tags:
+      - Products
+  /products/{id}/view:
+    post:
+      description: |-
+        Được gọi khi người dùng xem chi tiết một sản phẩm.
+        Được gọi khi người dùng xem chi tiết một sản phẩm.
+      parameters:
+      - description: ID Sản phẩm
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: ID Sản phẩm
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      summary: Ghi lại lượt xem sản phẩm
+      tags:
+      - Products
+      - Products
+  /products/new-arrivals:
+    get:
+      description: |-
+        Lấy danh sách 8 sản phẩm được tạo gần đây nhất.
+        Lấy danh sách 8 sản phẩm được tạo gần đây nhất.
+      produces:
+      - application/json
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/product.ProductResponse'
+            type: array
+      summary: Lấy danh sách sản phẩm mới nhất
+      tags:
+      - Products
+      - Products
+  /products/search:
+    get:
+      description: Tìm kiếm sản phẩm với các bộ lọc và sắp xếp.
+      parameters:
+      - description: Từ khóa tìm kiếm
+        in: query
+        name: q
+        type: string
+      - default: 1
+        description: Số trang
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Số lượng kết quả mỗi trang
+        in: query
+        name: limit
+        type: integer
+      - description: Giá thấp nhất
+        in: query
+        name: min_price
+        type: number
+      - description: Giá cao nhất
+        in: query
+        name: max_price
+        type: number
+      - description: ID của danh mục
+        in: query
+        name: category_id
+        type: integer
+      - description: Sắp xếp theo (newest, price_asc, price_desc)
+        enum:
+        - newest
+        - price_asc
+        - price_desc
+        in: query
+        name: sort_by
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/product.ProductResponse'
+            type: array
+        "400":
+          description: Invalid query params
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Tìm kiếm sản phẩm (Nâng cao)
+      tags:
+      - Products
+  /products/suggestions:
+    get:
+      description: Lấy ra danh sách các gợi ý khi người dùng nhập vào ô tìm kiếm.
+      parameters:
+      - description: Tiền tố tìm kiếm
+        in: query
+        name: q
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              type: string
+            type: array
+        "400":
+          description: Query is empty
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Gợi ý tìm kiếm
+      tags:
+      - Products
+  /users:
+    post:
+      consumes:
+      - application/json
+      description: Tạo một tài khoản người dùng mới dựa trên thông tin được cung cấp.
+      parameters:
+      - description: Thông tin người dùng mới
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/user.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/user.UserResponse'
+        "400":
+          description: Dữ liệu không hợp lệ
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "409":
+          description: Email đã tồn tại
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "500":
+          description: Lỗi hệ thống
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Tạo người dùng mới
+      tags:
+      - Users
+  /users/login:
+    post:
+      consumes:
+      - application/json
+      description: Xác thực người dùng và trả về một JWT access token.
+      parameters:
+      - description: Thông tin đăng nhập
+        in: body
+        name: credentials
+        required: true
+        schema:
+          $ref: '#/definitions/user.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/user.LoginResponse'
+        "401":
+          description: Sai thông tin đăng nhập
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "500":
+          description: Lỗi hệ thống
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Đăng nhập tài khoản
+      tags:
+      - Users
+  /users/logout:
+    post:
+      description: Vô hiệu hóa refresh token của người dùng hiện tại.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Chưa xác thực
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      security:
+      - BearerAuth: []
+      summary: Đăng xuất tài khoản
+      tags:
+      - Users
+  /users/me:
+    get:
+      description: Lấy thông tin chi tiết của người dùng đang đăng nhập (yêu cầu xác
+        thực).
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/user.UserResponse'
+        "401":
+          description: Chưa xác thực
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+        "404":
+          description: Không tìm thấy người dùng
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      security:
+      - BearerAuth: []
+      summary: Lấy thông tin cá nhân
+      tags:
+      - Users
+  /users/me/viewed-products:
+    get:
+      description: Lấy danh sách các sản phẩm người dùng đã xem gần đây.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/product.ProductResponse'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Lấy danh sách sản phẩm đã xem
+      tags:
+      - Users
+  /users/refresh:
+    post:
+      consumes:
+      - application/json
+      description: Dùng Refresh Token hợp lệ để lấy một Access Token mới.
+      parameters:
+      - description: Refresh Token
+        in: body
+        name: token
+        required: true
+        schema:
+          $ref: '#/definitions/user.RefreshTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/user.RefreshTokenResponse'
+        "401":
+          description: Refresh token không hợp lệ
+          schema:
+            $ref: '#/definitions/apperror.AppError'
+      summary: Làm mới Access Token
+      tags:
+      - Users
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer" followed by a space and a JWT token.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

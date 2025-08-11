@@ -1,0 +1,2 @@
+ALTER TABLE vouchers
+ADD COLUMN max_discount NUMERIC(15, 2) NOT NULL DEFAULT 0;

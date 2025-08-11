@@ -1,0 +1,2 @@
+ALTER TABLE vouchers
+ADD COLUMN description TEXT NOT NULL DEFAULT '';
